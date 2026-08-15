@@ -678,7 +678,7 @@ export function InteractiveDesk() {
                     {messageStatus === "sent"
                       ? "Saved. Thanks for leaving a note."
                       : messageStatus === "error"
-                        ? "Could not save yet. Please try again."
+                        ? "Message storage is not configured on this mirror yet."
                         : "Stored in the portfolio message database."}
                   </em>
                 </form>
