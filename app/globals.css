@@ -1601,42 +1601,54 @@ button {
 
 @media (max-width: 620px) {
   .deskShell {
-    min-height: 120svh;
+    min-height: 100svh;
+    height: 100svh;
+    background-size: auto 100%;
     background-position: 50% top;
   }
 
   .deskIdentity {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: calc(100% - 24px);
-    margin: 12px;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: max(12px, env(safe-area-inset-top));
+    width: auto;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .identityMark {
+    width: 46px;
   }
 
   .deskIdentity h1 {
+    font-size: clamp(30px, 8.7vw, 36px);
+    line-height: 1.03;
     white-space: normal;
   }
 
   .deskIdentity div {
-    padding: 14px 16px 16px;
+    padding: 13px 15px 15px;
+    border-radius: 20px;
   }
 
   .deskIdentity div > span {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.32;
   }
 
   .deskHotspots {
-    top: 110px;
-    bottom: 42svh;
+    inset: 0;
   }
 
   .deskObject span {
-    bottom: -4px;
+    bottom: 6px;
     font-size: 10px;
+    opacity: .88;
   }
 
   .about span {
-    bottom: -24px;
+    bottom: 12px;
   }
 
   .deskObject em {
@@ -1649,8 +1661,8 @@ button {
     right: 0;
     bottom: 0;
     width: 100%;
-    max-height: 68svh;
-    padding: 20px;
+    max-height: min(70svh, calc(100svh - 190px));
+    padding: 18px 20px calc(104px + env(safe-area-inset-bottom));
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, .68);
     border-radius: 24px 24px 0 0;
@@ -1664,10 +1676,17 @@ button {
   .drawerContent {
     min-height: auto;
     justify-content: start;
+    padding: 10px 0 0;
   }
 
   .deskDrawer h2 {
-    font-size: 34px;
+    font-size: clamp(32px, 9vw, 38px);
+    line-height: .95;
+  }
+
+  .deskDrawer p {
+    font-size: 16px;
+    line-height: 1.46;
   }
 
   .aboutPhoto img {
@@ -1726,37 +1745,112 @@ button {
   }
 
   .projects {
-    left: 4%;
-    top: 16%;
-    width: 44%;
-    height: 30%;
+    left: 9%;
+    top: 33%;
+    width: 35%;
+    height: 21%;
+  }
+
+  .awards {
+    left: 46%;
+    top: 23%;
+    width: 43%;
+    height: 17%;
+  }
+
+  .experience {
+    left: 56%;
+    top: 36%;
+    width: 36%;
+    height: 15%;
+  }
+
+  .about {
+    left: 14%;
+    top: 63%;
+    width: 38%;
+    height: 18%;
+  }
+
+  .resume {
+    left: 50%;
+    top: 52%;
+    width: 42%;
+    height: 33%;
+  }
+}
+
+@media (max-width: 430px) {
+  .deskShell {
+    background-position: 51% top;
+  }
+
+  .deskIdentity {
+    left: 10px;
+    right: 10px;
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .identityMark {
+    width: 44px;
+    font-size: 15px;
+  }
+
+  .deskIdentity p {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .deskIdentity h1 {
+    font-size: clamp(28px, 8.4vw, 34px);
+  }
+
+  .deskIdentity div {
+    padding: 12px 14px 14px;
+  }
+
+  .deskObject span {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .projects {
+    left: 8%;
+    top: 34%;
+    width: 35%;
+    height: 20%;
   }
 
   .awards {
     left: 48%;
-    top: 8%;
-    width: 42%;
-    height: 18%;
-  }
-
-  .experience {
-    left: 66%;
-    top: 31%;
-    width: 26%;
+    top: 24%;
+    width: 40%;
     height: 16%;
   }
 
-  .about {
-    left: 31%;
-    top: 49%;
-    width: 28%;
+  .experience {
+    left: 56%;
+    top: 37%;
+    width: 37%;
     height: 14%;
   }
 
+  .about {
+    left: 16%;
+    top: 64%;
+    width: 34%;
+    height: 16%;
+  }
+
   .resume {
-    left: 47%;
-    top: 49%;
-    width: 43%;
-    height: 28%;
+    left: 50%;
+    top: 53%;
+    width: 42%;
+    height: 31%;
+  }
+
+  .deskDrawer {
+    max-height: min(72svh, calc(100svh - 170px));
+    padding-inline: 18px;
   }
 }
